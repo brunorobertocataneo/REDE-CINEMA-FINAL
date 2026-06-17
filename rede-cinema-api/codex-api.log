@@ -1,0 +1,7738 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< br.com.redecinema:rede-cinema-api >------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.1.0:run (default-cli) > test-compile @ rede-cinema-api >>>
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ rede-cinema-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ rede-cinema-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ rede-cinema-api ---
+[INFO] skip non existing resourceDirectory C:\Users\bruno\OneDrive\Área de Trabalho\PROJETOS\REDE-CINEMA\rede-cinema-api\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ rede-cinema-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.1.0:run (default-cli) < test-compile @ rede-cinema-api <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.1.0:run (default-cli) @ rede-cinema-api ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-06-16T12:56:39.089-03:00  INFO 8520 --- [           main] b.c.redecinema.RedeCinemaApiApplication  : Starting RedeCinemaApiApplication using Java 17.0.19 with PID 8520 (C:\Users\bruno\OneDrive\Área de Trabalho\PROJETOS\REDE-CINEMA\rede-cinema-api\target\classes started by bruno in C:\Users\bruno\OneDrive\Área de Trabalho\PROJETOS\REDE-CINEMA\rede-cinema-api)
+2026-06-16T12:56:39.092-03:00  INFO 8520 --- [           main] b.c.redecinema.RedeCinemaApiApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T12:56:39.536-03:00  INFO 8520 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T12:56:39.600-03:00  INFO 8520 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 13 JPA repository interfaces.
+2026-06-16T12:56:39.986-03:00  INFO 8520 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-06-16T12:56:39.998-03:00  INFO 8520 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T12:56:39.998-03:00  INFO 8520 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.22]
+2026-06-16T12:56:40.041-03:00  INFO 8520 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 914 ms
+2026-06-16T12:56:40.188-03:00  INFO 8520 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-16T12:56:40.254-03:00  INFO 8520 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-06-16T12:56:40.663-03:00  INFO 8520 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T12:56:40.695-03:00  INFO 8520 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T12:56:40.841-03:00  INFO 8520 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@32d22650
+2026-06-16T12:56:40.842-03:00  INFO 8520 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T12:56:40.910-03:00  INFO 8520 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/REDE_CINEMAS?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 9.6
+	Default catalog/schema: REDE_CINEMAS/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-16T12:56:41.833-03:00  INFO 8520 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table funcionario (
+        id_funcionario integer not null auto_increment,
+        ativo bit not null,
+        cargo varchar(80) not null,
+        cpf varchar(11) not null,
+        data_cadastro datetime(6) not null,
+        email varchar(255) not null,
+        nome varchar(255) not null,
+        senha_hash varchar(255) not null,
+        telefone varchar(20) not null,
+        unidade varchar(120) not null,
+        primary key (id_funcionario)
+    ) engine=InnoDB
+Hibernate: 
+    alter table funcionario 
+       drop index UKrxosr8731eb3gbnlbt2mqfan8
+Hibernate: 
+    alter table funcionario 
+       add constraint UKrxosr8731eb3gbnlbt2mqfan8 unique (cpf)
+Hibernate: 
+    alter table funcionario 
+       drop index UKt45qja1wnv0hu1cdw6vqjljgy
+Hibernate: 
+    alter table funcionario 
+       add constraint UKt45qja1wnv0hu1cdw6vqjljgy unique (email)
+2026-06-16T12:56:42.098-03:00  INFO 8520 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T12:56:42.155-03:00  INFO 8520 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-16T12:56:42.979-03:00  WARN 8520 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-16T12:56:43.252-03:00  INFO 8520 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-06-16T12:56:43.256-03:00  INFO 8520 --- [           main] b.c.redecinema.RedeCinemaApiApplication  : Started RedeCinemaApiApplication in 4.504 seconds (process running for 4.783)
+Hibernate: 
+    select
+        count(*) 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        f1_0.id_funcionario 
+    from
+        funcionario f1_0 
+    where
+        f1_0.email=? 
+    limit
+        ?
+Hibernate: 
+    insert 
+    into
+        funcionario
+        (ativo, cargo, cpf, data_cadastro, email, nome, senha_hash, telefone, unidade) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        rc1_0.id_rede_cinema,
+        rc1_0.cnpj,
+        rc1_0.nome_rede 
+    from
+        rede_cinema rc1_0
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema 
+    from
+        cinema_unidade cu1_0
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema,
+        e1_0.id_cinema_unidade,
+        e1_0.id_email,
+        e1_0.email,
+        e1_0.tipo_email 
+    from
+        cinema_unidade cu1_0 
+    left join
+        cinema_email e1_0 
+            on cu1_0.id_cinema_unidade=e1_0.id_cinema_unidade 
+    where
+        cu1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        t1_0.id_cinema_unidade,
+        t1_0.id_telefone,
+        t1_0.numero,
+        t1_0.tipo_telefone 
+    from
+        cinema_telefone t1_0 
+    where
+        t1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_cinema_unidade,
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala,
+        s1_0.id_cinema_unidade 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        a1_0.id_assento,
+        a1_0.ativo,
+        a1_0.fileira,
+        a1_0.numero_assento,
+        a1_0.id_sala,
+        a1_0.tipo_assento 
+    from
+        assento a1_0 
+    where
+        a1_0.id_sala=? 
+    order by
+        a1_0.fileira,
+        a1_0.numero_assento
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema 
+    from
+        cinema_unidade cu1_0
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema,
+        e1_0.id_cinema_unidade,
+        e1_0.id_email,
+        e1_0.email,
+        e1_0.tipo_email 
+    from
+        cinema_unidade cu1_0 
+    left join
+        cinema_email e1_0 
+            on cu1_0.id_cinema_unidade=e1_0.id_cinema_unidade 
+    where
+        cu1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        t1_0.id_cinema_unidade,
+        t1_0.id_telefone,
+        t1_0.numero,
+        t1_0.tipo_telefone 
+    from
+        cinema_telefone t1_0 
+    where
+        t1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_cinema_unidade,
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala,
+        s1_0.id_cinema_unidade 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        a1_0.id_assento,
+        a1_0.ativo,
+        a1_0.fileira,
+        a1_0.numero_assento,
+        a1_0.id_sala,
+        a1_0.tipo_assento 
+    from
+        assento a1_0 
+    where
+        a1_0.id_sala=? 
+    order by
+        a1_0.fileira,
+        a1_0.numero_assento
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema 
+    from
+        cinema_unidade cu1_0
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema,
+        e1_0.id_cinema_unidade,
+        e1_0.id_email,
+        e1_0.email,
+        e1_0.tipo_email 
+    from
+        cinema_unidade cu1_0 
+    left join
+        cinema_email e1_0 
+            on cu1_0.id_cinema_unidade=e1_0.id_cinema_unidade 
+    where
+        cu1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        t1_0.id_cinema_unidade,
+        t1_0.id_telefone,
+        t1_0.numero,
+        t1_0.tipo_telefone 
+    from
+        cinema_telefone t1_0 
+    where
+        t1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_cinema_unidade,
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala,
+        s1_0.id_cinema_unidade 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        a1_0.id_assento,
+        a1_0.ativo,
+        a1_0.fileira,
+        a1_0.numero_assento,
+        a1_0.id_sala,
+        a1_0.tipo_assento 
+    from
+        assento a1_0 
+    where
+        a1_0.id_sala=? 
+    order by
+        a1_0.fileira,
+        a1_0.numero_assento
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema 
+    from
+        cinema_unidade cu1_0
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema,
+        e1_0.id_cinema_unidade,
+        e1_0.id_email,
+        e1_0.email,
+        e1_0.tipo_email 
+    from
+        cinema_unidade cu1_0 
+    left join
+        cinema_email e1_0 
+            on cu1_0.id_cinema_unidade=e1_0.id_cinema_unidade 
+    where
+        cu1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        t1_0.id_cinema_unidade,
+        t1_0.id_telefone,
+        t1_0.numero,
+        t1_0.tipo_telefone 
+    from
+        cinema_telefone t1_0 
+    where
+        t1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_cinema_unidade,
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala,
+        s1_0.id_cinema_unidade 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        a1_0.id_assento,
+        a1_0.ativo,
+        a1_0.fileira,
+        a1_0.numero_assento,
+        a1_0.id_sala,
+        a1_0.tipo_assento 
+    from
+        assento a1_0 
+    where
+        a1_0.id_sala=? 
+    order by
+        a1_0.fileira,
+        a1_0.numero_assento
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema 
+    from
+        cinema_unidade cu1_0
+Hibernate: 
+    select
+        cu1_0.id_cinema_unidade,
+        cu1_0.bairro,
+        cu1_0.cep,
+        cu1_0.cidade,
+        cu1_0.cnpj,
+        cu1_0.estado,
+        cu1_0.logradouro,
+        cu1_0.nome_fantasia,
+        cu1_0.numero,
+        cu1_0.id_rede_cinema,
+        e1_0.id_cinema_unidade,
+        e1_0.id_email,
+        e1_0.email,
+        e1_0.tipo_email 
+    from
+        cinema_unidade cu1_0 
+    left join
+        cinema_email e1_0 
+            on cu1_0.id_cinema_unidade=e1_0.id_cinema_unidade 
+    where
+        cu1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        t1_0.id_cinema_unidade,
+        t1_0.id_telefone,
+        t1_0.numero,
+        t1_0.tipo_telefone 
+    from
+        cinema_telefone t1_0 
+    where
+        t1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_cinema_unidade,
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        s1_0.id_sala,
+        s1_0.ativa,
+        s1_0.capacidade,
+        s1_0.numero_sala,
+        s1_0.tipo_sala,
+        s1_0.id_cinema_unidade 
+    from
+        sala s1_0 
+    where
+        s1_0.id_cinema_unidade=?
+Hibernate: 
+    select
+        a1_0.id_assento,
+        a1_0.ativo,
+        a1_0.fileira,
+        a1_0.numero_assento,
+        a1_0.id_sala,
+        a1_0.tipo_assento 
+    from
+        assento a1_0 
+    where
+        a1_0.id_sala=? 
+    order by
+        a1_0.fileira,
+        a1_0.numero_assento
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_filme=? 
+        and s1_0.id_sala=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+Hibernate: 
+    select
+        s1_0.id_sessao,
+        s1_0.id_filme,
+        s1_0.fim,
+        s1_0.idioma,
+        s1_0.inicio,
+        s1_0.id_sala,
+        s1_0.status_sessao,
+        s1_0.tipo_exibicao,
+        s1_0.valor_base 
+    from
+        sessao s1_0 
+    where
+        s1_0.id_sessao=?
+Hibernate: 
+    update
+        sessao 
+    set
+        id_filme=?,
+        fim=?,
+        idioma=?,
+        inicio=?,
+        id_sala=?,
+        status_sessao=?,
+        tipo_exibicao=?,
+        valor_base=? 
+    where
+        id_sessao=?
+2026-06-16T12:57:05.878-03:00  INFO 8520 --- [nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-16T12:57:05.878-03:00  INFO 8520 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-16T12:57:05.879-03:00  INFO 8520 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_funcionario,
+        f1_0.ativo,
+        f1_0.cargo,
+        f1_0.cpf,
+        f1_0.data_cadastro,
+        f1_0.email,
+        f1_0.nome,
+        f1_0.senha_hash,
+        f1_0.telefone,
+        f1_0.unidade 
+    from
+        funcionario f1_0 
+    where
+        f1_0.email=?
+Hibernate: 
+    select
+        f1_0.id_funcionario 
+    from
+        funcionario f1_0 
+    where
+        f1_0.email=? 
+    limit
+        ?
+Hibernate: 
+    select
+        f1_0.id_funcionario 
+    from
+        funcionario f1_0 
+    where
+        f1_0.cpf=? 
+    limit
+        ?
+Hibernate: 
+    insert 
+    into
+        funcionario
+        (ativo, cargo, cpf, data_cadastro, email, nome, senha_hash, telefone, unidade) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        f1_0.id_funcionario,
+        f1_0.ativo,
+        f1_0.cargo,
+        f1_0.cpf,
+        f1_0.data_cadastro,
+        f1_0.email,
+        f1_0.nome,
+        f1_0.senha_hash,
+        f1_0.telefone,
+        f1_0.unidade 
+    from
+        funcionario f1_0 
+    where
+        f1_0.email=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_funcionario,
+        f1_0.ativo,
+        f1_0.cargo,
+        f1_0.cpf,
+        f1_0.data_cadastro,
+        f1_0.email,
+        f1_0.nome,
+        f1_0.senha_hash,
+        f1_0.telefone,
+        f1_0.unidade 
+    from
+        funcionario f1_0 
+    where
+        f1_0.email=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_funcionario 
+    from
+        funcionario f1_0 
+    where
+        f1_0.email=? 
+    limit
+        ?
+Hibernate: 
+    select
+        f1_0.id_funcionario 
+    from
+        funcionario f1_0 
+    where
+        f1_0.cpf=? 
+    limit
+        ?
+Hibernate: 
+    insert 
+    into
+        funcionario
+        (ativo, cargo, cpf, data_cadastro, email, nome, senha_hash, telefone, unidade) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        f1_0.id_filme,
+        f1_0.classificacao_indicativa,
+        f1_0.direcao,
+        f1_0.distribuidora,
+        f1_0.duracao_minutos,
+        f1_0.elenco,
+        f1_0.genero_descricao,
+        f1_0.imagem_destaque,
+        f1_0.imagem_poster,
+        f1_0.roteiro,
+        f1_0.sinopse,
+        f1_0.titulo_brasil,
+        f1_0.titulo_original 
+    from
+        filme f1_0
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
+Hibernate: 
+    select
+        e1_0.id_filme,
+        e1_0.ID_FILME,
+        e1_0.ID_FUNCAO,
+        e1_0.ID_PESSOA,
+        e1_0.id_funcao,
+        e1_0.personagem,
+        e1_0.id_pessoa 
+    from
+        filme_pessoa_funcao e1_0 
+    where
+        e1_0.id_filme=?
+Hibernate: 
+    select
+        g1_0.id_filme,
+        g1_1.id_genero,
+        g1_1.nome_genero 
+    from
+        filme_genero g1_0 
+    join
+        genero g1_1 
+            on g1_1.id_genero=g1_0.id_genero 
+    where
+        g1_0.id_filme=?
