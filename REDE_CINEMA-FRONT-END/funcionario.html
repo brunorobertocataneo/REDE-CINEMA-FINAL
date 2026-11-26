@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funcionario | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css?v=12" />
+</head>
+<body class="staff-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="funcionario.html">Funcionario</a>
+    </nav>
+
+    <button class="back-home employee-logout" type="button" id="employeeLogout">
+      <i data-lucide="log-out"></i>
+      Sair
+    </button>
+  </header>
+
+  <main class="staff-main">
+    <section class="staff-heading">
+      <div>
+        <p class="kicker">Area do funcionario</p>
+        <h1>Atendimento de bilheteria e bomboniere</h1>
+        <p>Cadastre um cliente, adicione pipoca e combos ao carrinho e emita uma nota fiscal simples ao finalizar a compra.</p>
+      </div>
+      <div class="staff-summary">
+        <span>Operador</span>
+        <strong id="employeeName">Funcionario Caixa</strong>
+        <small id="employeeUnit">Unidade Cacador</small>
+        <a class="ticket-button" href="funcionario-filmes.html">Cadastrar filmes</a>
+        <a class="ticket-button staff-secondary-link" href="funcionario-vitrine.html">Editar vitrine</a>
+      </div>
+    </section>
+
+    <section class="staff-grid">
+      <article class="staff-card">
+        <div class="staff-card-title">
+          <span><i data-lucide="user-plus"></i></span>
+          <div>
+            <p class="kicker">Cliente</p>
+            <h2>Criar novo usuario</h2>
+          </div>
+        </div>
+
+        <form class="staff-form" id="staffUserForm" novalidate>
+          <label for="staffName">Nome completo</label>
+          <div class="input-control">
+            <i data-lucide="user"></i>
+            <input id="staffName" name="nome" type="text" placeholder="Nome do cliente" required minlength="3" />
+          </div>
+
+          <label for="staffCpf">CPF</label>
+          <div class="input-control">
+            <i data-lucide="id-card"></i>
+            <input id="staffCpf" name="cpf" type="text" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required />
+          </div>
+
+          <label for="staffEmail">E-mail</label>
+          <div class="input-control">
+            <i data-lucide="mail"></i>
+            <input id="staffEmail" name="email" type="email" placeholder="cliente@email.com" required />
+          </div>
+
+          <label for="staffPassword">Senha provisoria</label>
+          <div class="input-control">
+            <i data-lucide="lock-keyhole"></i>
+            <input id="staffPassword" name="senha" type="password" placeholder="Minimo 6 caracteres" required minlength="6" />
+          </div>
+
+          <button class="login-submit" type="submit">
+            <i data-lucide="save"></i>
+            Salvar usuario
+          </button>
+          <p class="login-feedback" id="staffUserFeedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="staff-card">
+        <div class="staff-card-title">
+          <span><i data-lucide="popcorn"></i></span>
+          <div>
+            <p class="kicker">Bomboniere</p>
+            <h2>Comprar pipoca</h2>
+          </div>
+        </div>
+
+        <div class="product-list" id="productList"></div>
+      </article>
+
+      <article class="staff-card ticket-card">
+        <div class="staff-card-title">
+          <span><i data-lucide="ticket"></i></span>
+          <div>
+            <p class="kicker">Bilheteria</p>
+            <h2>Comprar ingresso</h2>
+          </div>
+        </div>
+
+        <form class="staff-form ticket-form" id="staffTicketForm">
+          <label for="ticketMovie">Filme</label>
+          <div class="input-control">
+            <i data-lucide="film"></i>
+            <select id="ticketMovie" required></select>
+          </div>
+
+          <label for="ticketSession">Sessao</label>
+          <div class="input-control">
+            <i data-lucide="clock"></i>
+            <select id="ticketSession" required></select>
+          </div>
+
+          <div class="staff-seat-area">
+            <div class="staff-seat-heading">
+              <strong>Escolha o assento</strong>
+              <span id="selectedSeatText">Nenhum assento selecionado</span>
+            </div>
+            <div class="screen staff-screen">Tela</div>
+            <div class="seat-map staff-seat-map" id="ticketSeatMap" aria-label="Mapa de assentos"></div>
+            <div class="seat-legend staff-seat-legend">
+              <span><i class="seat available"></i> Livre</span>
+              <span><i class="seat selected"></i> Selecionado</span>
+              <span><i class="seat occupied"></i> Ocupado</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="ticketType">Tipo</label>
+            <div class="input-control">
+              <i data-lucide="badge-dollar-sign"></i>
+              <select id="ticketType">
+                <option value="Inteira" data-price="32">Inteira</option>
+                <option value="Meia" data-price="16">Meia</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="login-submit" type="submit">
+            <i data-lucide="plus"></i>
+            Adicionar ingresso
+          </button>
+          <p class="login-feedback" id="ticketFeedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="staff-card checkout-card">
+        <div class="staff-card-title">
+          <span><i data-lucide="receipt-text"></i></span>
+          <div>
+            <p class="kicker">Sessao de compra</p>
+            <h2>Emitir nota fiscal</h2>
+          </div>
+        </div>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+
+        <label for="paymentMethod">Forma de pagamento</label>
+        <div class="input-control">
+          <i data-lucide="credit-card"></i>
+          <select id="paymentMethod">
+            <option value="Cartao de credito">Cartao de credito</option>
+            <option value="Cartao de debito">Cartao de debito</option>
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+
+        <button class="login-submit" type="button" id="issueInvoice">
+          <i data-lucide="file-check-2"></i>
+          Emitir nota fiscal
+        </button>
+      </article>
+    </section>
+
+    <section class="invoice-panel" id="invoicePanel" aria-live="polite">
+      <div class="invoice-empty">
+        <i data-lucide="receipt"></i>
+        <p>A nota fiscal aparece aqui depois da finalizacao.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/funcionario.js"></script>
+</body>
+</html>

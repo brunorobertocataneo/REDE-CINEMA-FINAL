@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus Ingressos | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="program-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="meus-ingressos.html">Meus ingressos</a>
+    </nav>
+
+    <div class="header-actions compact-actions">
+      <div data-account-area></div>
+      <a class="back-home" href="index.html#filmes">
+        <i data-lucide="arrow-left"></i>
+        Voltar
+      </a>
+    </div>
+  </header>
+
+  <main class="program-main">
+    <section class="content-section tickets-page">
+      <div class="section-heading">
+        <h2>Meus ingressos</h2>
+        <a href="index.html#filmes">Comprar outro</a>
+      </div>
+      <p class="tickets-user" id="ticketsUser"></p>
+      <div class="tickets-grid" id="ticketsGrid"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/meus-ingressos.js"></script>
+</body>
+</html>

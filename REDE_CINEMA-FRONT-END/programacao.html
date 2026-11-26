@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programacao | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css?v=8" />
+</head>
+<body class="program-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="meus-ingressos.html">Meus ingressos</a>
+      <a href="funcionario-login.html">Funcionario</a>
+    </nav>
+
+    <div class="header-actions compact-actions">
+      <div data-account-area></div>
+      <a class="back-home" href="index.html#filmes">
+        <i data-lucide="arrow-left"></i>
+        Voltar
+      </a>
+    </div>
+  </header>
+
+  <main class="program-main">
+    <nav class="breadcrumb" aria-label="Caminho">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="index.html#filmes">Programacao</a>
+      <span>/</span>
+      <strong id="breadcrumbMovie">Filme</strong>
+    </nav>
+
+    <section class="program-hero">
+      <img id="programPoster" src="" alt="" />
+      <div class="program-info">
+        <div class="program-title-row">
+          <h1 id="programTitle">Filme</h1>
+          <a class="trailer-button" id="programTrailer" href="#" target="_blank" rel="noopener">
+            <i data-lucide="play"></i>
+            Assista ao trailer
+          </a>
+        </div>
+
+        <div class="program-meta">
+          <span class="rating small" id="programRating">L</span>
+          <span id="programGenre">Genero</span>
+          <span id="programDuration">Duracao</span>
+          <span id="programDistributor">Distribuicao</span>
+        </div>
+
+        <p id="programDescription"></p>
+        <p><strong>Elenco:</strong> <span id="programCast"></span></p>
+        <p><strong>Roteiro:</strong> <span id="programScript"></span></p>
+        <p><strong>Direcao:</strong> <span id="programDirector"></span></p>
+      </div>
+    </section>
+
+    <section class="schedule-section">
+      <div class="schedule-heading">
+        <div>
+          <h2 id="programUnit">Cacador</h2>
+          <p>Avenida Dom Pedro II<br>Centro</p>
+        </div>
+      </div>
+
+      <div class="date-row" id="dateRow"></div>
+
+      <div class="room-block">
+        <h3>Sala 2 - Dublado - 2D</h3>
+        <div class="time-row" id="timeRow"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="seat-panel" id="seatPanel" aria-hidden="true">
+    <div class="seat-panel-card">
+      <button class="close-panel" type="button" aria-label="Fechar">&times;</button>
+      <p class="kicker">Escolha seu lugar</p>
+      <h2 id="panelMovieTitle">Sessao</h2>
+      <p id="panelSessionInfo"></p>
+      <div class="screen">Tela</div>
+      <div class="seat-map" id="seatMap"></div>
+      <div class="seat-legend">
+        <span><i class="seat available"></i> Poltrona livre</span>
+        <span><i class="seat selected"></i> Selecionado</span>
+        <span><i class="seat occupied"></i> Ocupado</span>
+      </div>
+      <section class="client-checkout" id="clientCheckout" hidden>
+        <div class="client-checkout-heading">
+          <div>
+            <p class="kicker">Bomboniere</p>
+            <h3>Adicionar ao pedido</h3>
+          </div>
+          <button type="button" class="mini-link" id="backToSeats">Trocar assentos</button>
+        </div>
+        <div class="snack-list" id="snackList"></div>
+
+        <label class="checkout-label" for="paymentMethod">Forma de pagamento</label>
+        <select class="checkout-select" id="paymentMethod">
+          <option value="Pix">Pix</option>
+          <option value="Cartao de credito">Cartao de credito</option>
+          <option value="Cartao de debito">Cartao de debito</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <article class="invoice-mini" id="invoiceMini" hidden></article>
+      </section>
+      <button class="primary-action full" type="button" id="checkoutButton">Continuar compra</button>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/programacao.js?v=8"></script>
+</body>
+</html>
+
+

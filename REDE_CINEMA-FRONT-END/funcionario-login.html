@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Funcionario | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css?v=11" />
+</head>
+<body class="login-page employee-login-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="funcionario-login.html">Funcionario</a>
+    </nav>
+
+    <a class="back-home" href="index.html">
+      <i data-lucide="arrow-left"></i>
+      Voltar
+    </a>
+  </header>
+
+  <main class="login-main employee-auth-main">
+    <section class="login-visual" aria-label="Acesso funcionario">
+      <div>
+        <p class="kicker">Acesso interno</p>
+        <h1>Entre para operar vendas e cadastros.</h1>
+        <p>Funcionarios cadastrados podem operar vendas, cadastrar filmes, consultar ingressos e manter os dados do cinema atualizados.</p>
+      </div>
+    </section>
+
+    <section class="login-card" aria-label="Formulario de login do funcionario">
+      <div class="login-card-heading">
+        <span class="login-icon"><i data-lucide="badge-check"></i></span>
+        <div>
+          <p class="kicker">Funcionario</p>
+          <h2>Login operacional</h2>
+        </div>
+      </div>
+
+      <form id="employeeLoginForm" novalidate>
+        <label for="employeeUser">E-mail ou CPF</label>
+        <div class="input-control">
+          <i data-lucide="user-cog"></i>
+          <input id="employeeUser" name="usuario" type="text" placeholder="funcionario@vision.com" autocomplete="username" required />
+        </div>
+
+        <label for="employeePassword">Senha</label>
+        <div class="input-control">
+          <i data-lucide="lock-keyhole"></i>
+          <input id="employeePassword" name="senha" type="password" placeholder="Senha do funcionario" autocomplete="current-password" required minlength="6" />
+          <button class="password-toggle" type="button" data-password-target="employeePassword" aria-label="Mostrar senha">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+
+        <div class="employee-demo-access">
+          <strong>Acesso de teste</strong>
+          <span>E-mail: funcionario@vision.com</span>
+          <span>Senha: 123456</span>
+        </div>
+
+        <p class="login-feedback" id="employeeLoginFeedback" aria-live="polite"></p>
+
+        <button class="login-submit" type="submit">
+          Entrar no painel
+          <i data-lucide="log-in"></i>
+        </button>
+      </form>
+    </section>
+
+    <section class="login-card employee-register-card" aria-label="Cadastro de funcionario">
+      <div class="login-card-heading">
+        <span class="login-icon"><i data-lucide="user-plus"></i></span>
+        <div>
+          <p class="kicker">Novo acesso</p>
+          <h2>Cadastrar funcionario</h2>
+        </div>
+      </div>
+
+      <form id="employeeRegisterForm" novalidate>
+        <label for="employeeNameRegister">Nome completo</label>
+        <div class="input-control">
+          <i data-lucide="user"></i>
+          <input id="employeeNameRegister" name="nome" type="text" placeholder="Nome do funcionario" required minlength="3" maxlength="255" />
+        </div>
+
+        <div class="form-grid-2 employee-form-grid">
+          <div>
+            <label for="employeeCpfRegister">CPF</label>
+            <div class="input-control">
+              <i data-lucide="id-card"></i>
+              <input id="employeeCpfRegister" name="cpf" type="text" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required minlength="14" />
+            </div>
+          </div>
+          <div>
+            <label for="employeePhoneRegister">Telefone</label>
+            <div class="input-control">
+              <i data-lucide="phone"></i>
+              <input id="employeePhoneRegister" name="telefone" type="tel" placeholder="(49) 99999-9999" inputmode="numeric" maxlength="15" required minlength="14" />
+            </div>
+          </div>
+        </div>
+
+        <label for="employeeEmailRegister">E-mail</label>
+        <div class="input-control">
+          <i data-lucide="mail"></i>
+          <input id="employeeEmailRegister" name="email" type="email" placeholder="funcionario@vision.com" autocomplete="email" maxlength="255" required />
+        </div>
+
+        <div class="form-grid-2 employee-form-grid">
+          <div>
+            <label for="employeeUnitRegister">Unidade</label>
+            <div class="input-control">
+              <i data-lucide="map-pin"></i>
+              <select id="employeeUnitRegister" name="unidade" required>
+                <option value="Cacador">Cacador</option>
+                <option value="Videira">Videira</option>
+                <option value="Fraiburgo">Fraiburgo</option>
+                <option value="Rio do Sul">Rio do Sul</option>
+                <option value="Curitibanos">Curitibanos</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="employeeRoleRegister">Cargo</label>
+            <div class="input-control">
+              <i data-lucide="briefcase-business"></i>
+              <select id="employeeRoleRegister" name="cargo" required>
+                <option value="Atendimento">Atendimento</option>
+                <option value="Caixa">Caixa</option>
+                <option value="Gerente">Gerente</option>
+                <option value="Programacao">Programacao</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-2 employee-form-grid">
+          <div>
+            <label for="employeePasswordRegister">Senha</label>
+            <div class="input-control">
+              <i data-lucide="lock-keyhole"></i>
+              <input id="employeePasswordRegister" name="senha" type="password" placeholder="Minimo 6 caracteres" autocomplete="new-password" required minlength="6" />
+              <button class="password-toggle" type="button" data-password-target="employeePasswordRegister" aria-label="Mostrar senha">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="employeePasswordConfirm">Confirmar senha</label>
+            <div class="input-control">
+              <i data-lucide="shield-check"></i>
+              <input id="employeePasswordConfirm" name="confirmarSenha" type="password" placeholder="Repita a senha" autocomplete="new-password" required minlength="6" />
+            </div>
+          </div>
+        </div>
+
+        <p class="login-feedback" id="employeeRegisterFeedback" aria-live="polite"></p>
+
+        <button class="login-submit" type="submit">
+          Criar acesso
+          <i data-lucide="user-plus"></i>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/funcionario-login.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="login-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="funcionario-login.html">Funcionario</a>
+    </nav>
+
+    <a class="back-home" href="index.html">
+      <i data-lucide="arrow-left"></i>
+      Voltar
+    </a>
+  </header>
+
+  <main class="login-main">
+    <section class="login-visual" aria-label="Vision Cinemas">
+      <div>
+        <p class="kicker">Area do cliente</p>
+        <h1>Entre para comprar ingressos mais rapido.</h1>
+        <p>Acesse sua conta para acompanhar reservas, escolher assentos, salvar unidades favoritas e receber beneficios do Clube do Cine.</p>
+      </div>
+    </section>
+
+    <section class="login-card" aria-label="Formulario de login">
+      <div class="login-card-heading">
+        <span class="login-icon"><i data-lucide="user"></i></span>
+        <div>
+          <p class="kicker">Bem-vindo</p>
+          <h2>Entrar na conta</h2>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <label for="email">E-mail</label>
+        <div class="input-control">
+          <i data-lucide="mail"></i>
+          <input id="email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+        </div>
+
+        <label for="password">Senha</label>
+        <div class="input-control">
+          <i data-lucide="lock-keyhole"></i>
+          <input id="password" name="password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6" />
+          <button class="password-toggle" type="button" aria-label="Mostrar senha">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-option">
+            <input type="checkbox" />
+            Manter conectado
+          </label>
+          <a href="#">Esqueci minha senha</a>
+        </div>
+
+        <p class="login-feedback" id="loginFeedback" aria-live="polite"></p>
+
+        <button class="login-submit" type="submit">
+          Entrar
+          <i data-lucide="log-in"></i>
+        </button>
+      </form>
+
+      <p class="signup-call">Ainda nao tem conta? <a href="cadastro.html">Criar cadastro</a></p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

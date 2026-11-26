@@ -121,8 +121,8 @@ Configuracao atual:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/REDE_CINEMAS?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
-spring.datasource.username=root
-spring.datasource.password=12345
+spring.datasource.username=${DB_USER:root}
+spring.datasource.password=${DB_PASSWORD:}
 spring.jpa.hibernate.ddl-auto=update
 server.port=8080
 ```
@@ -131,11 +131,11 @@ Por padrao, a API tenta conectar no MySQL local com:
 
 - banco: `REDE_CINEMAS`
 - usuario: `root`
-- senha: `12345`
+- senha: definida na variavel de ambiente `DB_PASSWORD` (nao versionar senhas)
 - porta MySQL: `3306`
 - porta da API: `8080`
 
-Se o seu MySQL usa outra senha, altere apenas o valor de `spring.datasource.password`.
+Antes de iniciar a API, defina as variaveis de ambiente `DB_PASSWORD` com a senha do MySQL e, opcionalmente, `DB_USER` com o usuario. No PowerShell: `$env:DB_PASSWORD = 'sua_senha_local'`. A classe JDBC do front-end tambem usa essas variaveis.
 
 O banco pode ser criado automaticamente pela URL `createDatabaseIfNotExist=true` e pelas entidades JPA. Tambem existe um script SQL de referencia em:
 

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar Vitrine | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css?v=12" />
+</head>
+<body class="staff-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="funcionario.html">Funcionario</a>
+      <a href="funcionario-filmes.html">Filmes</a>
+    </nav>
+
+    <div class="employee-actions">
+      <a class="back-home" href="funcionario.html">
+        <i data-lucide="arrow-left"></i>
+        Voltar
+      </a>
+      <button class="back-home employee-logout" type="button" id="employeeLogout">
+        <i data-lucide="log-out"></i>
+        Sair
+      </button>
+    </div>
+  </header>
+
+  <main class="movie-admin-main showcase-admin-main">
+    <section class="staff-heading">
+      <div>
+        <p class="kicker">Vitrine do site</p>
+        <h1>Editar carrossel da pagina inicial</h1>
+        <p>Altere os textos e imagens principais que aparecem no topo da home.</p>
+      </div>
+      <div class="staff-summary">
+        <span>Operador</span>
+        <strong id="employeeName">Funcionario</strong>
+        <small id="employeeUnit">Unidade Cacador</small>
+      </div>
+    </section>
+
+    <section class="showcase-admin-toolbar">
+      <button class="login-submit" type="button" id="saveShowcase">
+        <i data-lucide="save"></i>
+        Salvar vitrine
+      </button>
+      <button class="back-home" type="button" id="resetShowcase">
+        <i data-lucide="rotate-ccw"></i>
+        Restaurar padrao
+      </button>
+      <a class="back-home" href="index.html#inicio">
+        <i data-lucide="external-link"></i>
+        Ver no site
+      </a>
+      <p class="login-feedback" id="showcaseFeedback" aria-live="polite"></p>
+    </section>
+
+    <form class="showcase-editor-grid" id="showcaseForm" novalidate></form>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/funcionario-vitrine.js?v=1"></script>
+</body>
+</html>

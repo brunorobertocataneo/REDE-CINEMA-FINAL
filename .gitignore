@@ -1,0 +1,10 @@
+/BKP-BANCO.sql
+/rede-cinema-api/target/
+/rede-cinema-api/*.log
+/rede-cinema-api/*.out
+/rede-cinema-api/*.err
+**/.env
+**/.env.*
+**/.vscode/
+**/.idea/
+*.class

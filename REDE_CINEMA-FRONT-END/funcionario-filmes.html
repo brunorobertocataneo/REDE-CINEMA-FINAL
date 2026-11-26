@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastrar Filmes | Vision Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css?v=10" />
+</head>
+<body class="staff-page">
+  <header class="site-header login-header">
+    <a class="brand" href="index.html" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#filmes">Filmes</a>
+      <a href="index.html#unidades">Unidades</a>
+      <a href="funcionario.html">Atendimento</a>
+    </nav>
+
+    <div class="employee-actions">
+      <a class="back-home" href="funcionario.html">
+        <i data-lucide="arrow-left"></i>
+        Voltar
+      </a>
+      <button class="back-home employee-logout" type="button" id="employeeLogout">
+        <i data-lucide="log-out"></i>
+        Sair
+      </button>
+    </div>
+  </header>
+
+  <main class="movie-admin-main">
+    <section class="staff-heading">
+      <div>
+        <p class="kicker">Acervo de filmes</p>
+        <h1>Cadastrar filme em cartaz</h1>
+        <p>Preencha os dados do filme, informe o cartaz e a imagem de destaque para ele aparecer no site.</p>
+      </div>
+      <div class="staff-summary">
+        <span>Operador</span>
+        <strong id="employeeName">Funcionario</strong>
+        <small id="employeeUnit">Unidade Cacador</small>
+      </div>
+    </section>
+
+    <section class="movie-admin-layout">
+      <article class="staff-card">
+        <div class="staff-card-title">
+          <span><i data-lucide="clapperboard"></i></span>
+          <div>
+            <p class="kicker">Novo filme</p>
+            <h2>Dados principais</h2>
+          </div>
+        </div>
+
+        <form class="staff-form" id="movieForm" novalidate>
+          <div class="form-grid-2">
+            <div>
+              <label for="tituloBrasil">Titulo no Brasil</label>
+              <div class="input-control">
+                <i data-lucide="film"></i>
+                <input id="tituloBrasil" name="tituloBrasil" type="text" placeholder="Ex: Interestelar" required />
+              </div>
+            </div>
+            <div>
+              <label for="tituloOriginal">Titulo original</label>
+              <div class="input-control">
+                <i data-lucide="languages"></i>
+                <input id="tituloOriginal" name="tituloOriginal" type="text" placeholder="Ex: Interstellar" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="duracaoMinutos">Duracao</label>
+              <div class="input-control">
+                <i data-lucide="timer"></i>
+                <input id="duracaoMinutos" name="duracaoMinutos" type="number" min="1" placeholder="169" required />
+              </div>
+            </div>
+            <div>
+              <label for="classificacaoIndicativa">Classificacao</label>
+              <div class="input-control">
+                <i data-lucide="badge-alert"></i>
+                <select id="classificacaoIndicativa" name="classificacaoIndicativa" required>
+                  <option value="Livre">Livre</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                  <option value="14">14</option>
+                  <option value="16">16</option>
+                  <option value="18">18</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="generoDescricao">Genero</label>
+              <div class="input-control">
+                <i data-lucide="tags"></i>
+                <input id="generoDescricao" name="generoDescricao" type="text" placeholder="Acao e aventura" />
+              </div>
+            </div>
+            <div>
+              <label for="distribuidora">Distribuidora</label>
+              <div class="input-control">
+                <i data-lucide="building-2"></i>
+                <input id="distribuidora" name="distribuidora" type="text" placeholder="Universal Pictures" />
+              </div>
+            </div>
+          </div>
+
+          <label for="sinopse">Resumo</label>
+          <textarea id="sinopse" name="sinopse" placeholder="Resumo que aparece na pagina do filme" required></textarea>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="direcao">Direcao</label>
+              <div class="input-control">
+                <i data-lucide="megaphone"></i>
+                <input id="direcao" name="direcao" type="text" placeholder="Nome do diretor" />
+              </div>
+            </div>
+            <div>
+              <label for="roteiro">Roteiro</label>
+              <div class="input-control">
+                <i data-lucide="scroll-text"></i>
+                <input id="roteiro" name="roteiro" type="text" placeholder="Roteiristas" />
+              </div>
+            </div>
+          </div>
+
+          <label for="elenco">Elenco</label>
+          <div class="input-control">
+            <i data-lucide="users"></i>
+            <input id="elenco" name="elenco" type="text" placeholder="Ator 1, Ator 2, Ator 3" />
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="imagemPoster">Cartaz</label>
+              <div class="input-control">
+                <i data-lucide="image"></i>
+                <input id="imagemPoster" name="imagemPoster" type="text" placeholder="assets/img/poster/filme.jpeg" />
+              </div>
+            </div>
+            <div>
+              <label for="imagemDestaque">Imagem de destaque</label>
+              <div class="input-control">
+                <i data-lucide="panorama"></i>
+                <input id="imagemDestaque" name="imagemDestaque" type="text" placeholder="assets/img/showcase/filme.png" />
+              </div>
+            </div>
+          </div>
+
+          <button class="login-submit" type="submit">
+            <i data-lucide="save"></i>
+            Salvar filme
+          </button>
+          <p class="login-feedback" id="movieFeedback" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <aside class="staff-card movie-admin-preview">
+        <div class="staff-card-title">
+          <span><i data-lucide="eye"></i></span>
+          <div>
+            <p class="kicker">Previa</p>
+            <h2 id="previewTitle">Novo filme</h2>
+          </div>
+        </div>
+        <div class="preview-poster"><img id="previewPoster" src="assets/logo.png" alt="Previa do cartaz"></div>
+        <div class="preview-hero"><img id="previewHero" src="assets/logo.png" alt="Previa do destaque"></div>
+        <div class="movie-admin-list" id="movieAdminList"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/funcionario-filmes.js?v=2"></script>
+</body>
+</html>

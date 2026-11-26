@@ -1,0 +1,87 @@
+const API_URL = 'http://localhost:8080';
+
+const ticketsGrid = document.querySelector('#ticketsGrid');
+const ticketsUser = document.querySelector('#ticketsUser');
+
+function obterUsuarioLogado() {
+  try {
+    return JSON.parse(localStorage.getItem('usuarioLogado'));
+  } catch (erro) {
+    return null;
+  }
+}
+
+function formatarDataHora(valor) {
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(new Date(valor));
+}
+
+function formatarMoeda(valor) {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor || 0);
+}
+
+function renderVazio(mensagem) {
+  ticketsGrid.innerHTML = `<article class="ticket-summary empty-ticket"><h3>${mensagem}</h3><a class="ticket-button" href="index.html#filmes">Ver filmes</a></article>`;
+}
+
+function renderIngressos(ingressos) {
+  if (!ingressos.length) {
+    renderVazio('Voce ainda nao comprou ingressos.');
+    return;
+  }
+
+  ticketsGrid.innerHTML = ingressos.map((ingresso) => {
+    const sessao = ingresso.sessao || {};
+    const filme = sessao.filme || {};
+    const sala = sessao.sala || {};
+    const unidade = sala.unidade || {};
+    const assento = ingresso.assento || {};
+
+    return `
+      <article class="ticket-summary">
+        <div class="ticket-summary-top">
+          <span class="rating small">${ingresso.statusIngresso || 'Vendido'}</span>
+          <strong>#${ingresso.idIngresso}</strong>
+        </div>
+        <h3>${filme.tituloBrasil || filme.tituloOriginal || 'Filme'}</h3>
+        <p>${unidade.nomeFantasia || 'Grupo Cine'} - ${unidade.cidade || 'Cacador'}</p>
+        <div class="ticket-summary-grid">
+          <span><small>Sessao</small><strong>${sessao.inicio ? formatarDataHora(sessao.inicio) : '-'}</strong></span>
+          <span><small>Sala</small><strong>${sala.numeroSala || '-'}</strong></span>
+          <span><small>Assento</small><strong>${assento.fila || ''}${assento.numero || ''}</strong></span>
+          <span><small>Valor</small><strong>${formatarMoeda(ingresso.valorPago)}</strong></span>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function carregarIngressos() {
+  const usuario = obterUsuarioLogado();
+  if (!usuario || !usuario.idUsuario) {
+    window.location.href = `login.html?redirect=${encodeURIComponent('meus-ingressos.html')}`;
+    return;
+  }
+
+  ticketsUser.textContent = `Ingressos de ${usuario.nome}`;
+
+  try {
+    const resposta = await fetch(`${API_URL}/ingressos?usuarioId=${usuario.idUsuario}`);
+    if (!resposta.ok) throw new Error('Nao foi possivel carregar seus ingressos.');
+    const ingressos = await resposta.json();
+    renderIngressos(ingressos);
+  } catch (erro) {
+    renderVazio(erro.message);
+  }
+
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
+
+carregarIngressos();

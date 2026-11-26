@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Cinemas | Rede de Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/main.css?v=12" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Vision Cinemas">
+      <img src="assets/logo.png" alt="Vision Cinemas" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#filmes">Filmes</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#promocoes">Promocoes</a>
+      <a href="#sobre">Sobre</a>
+      <a href="meus-ingressos.html">Meus ingressos</a>
+      <a href="funcionario-login.html">Funcionario</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="unit-menu" id="headerUnitMenu">
+        <button class="unit-trigger" type="button" aria-label="Alterar unidade" aria-expanded="false" aria-controls="headerUnitDropdown">
+          <span class="icon-pin"></span>
+          <span><small>Unidade</small><strong id="currentUnitLabel">Cacador</strong></span>
+          <span class="chevron"></span>
+        </button>
+        <div class="unit-dropdown" id="headerUnitDropdown" aria-label="Escolha sua unidade"></div>
+      </div>
+      <div data-account-area></div>
+      <button class="menu-button" type="button" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-label="Filme em destaque">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-content">
+        <p class="kicker" id="heroKicker">Em cartaz</p>
+        <h1 id="heroTitle">Planeta dos Macacos<br>O Reinado</h1>
+        <p class="hero-copy" id="heroCopy">Muitos anos apos o reinado de Cesar, um jovem macaco empreende uma jornada que o levara a questionar tudo o que lhe foi ensinado sobre o passado.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#filmes" id="heroPrimaryAction">Ver filmes</a>
+          <a class="secondary-action" href="#filmes" id="heroSecondaryAction">Saiba mais</a>
+        </div>
+        <div class="slider-dots" id="heroDots" aria-label="Indicador de destaques">
+        </div>
+      </div>
+      <button class="hero-arrow hero-arrow-prev" type="button" id="heroPrev" aria-label="Destaque anterior">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button class="hero-arrow hero-arrow-next" type="button" id="heroNext" aria-label="Proximo destaque">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </section>
+
+    <section class="unit-strip" id="unidades" aria-label="Escolha sua unidade">
+      <strong>Escolha sua unidade</strong>
+      <div class="unit-options" id="unitOptions"></div>
+      <button class="all-units" type="button">
+        <span class="icon-building"></span>
+        Ver todas unidades
+      </button>
+    </section>
+
+    <section class="content-section" id="filmes">
+      <div class="section-heading">
+        <h2>Em cartaz</h2>
+        <a href="#filmes">Ver todos</a>
+      </div>
+      <div class="movie-row" id="movieRow"></div>
+    </section>
+
+    <section class="benefits" id="promocoes" aria-label="Beneficios">
+      <article><span class="icon-ticket"></span><strong>Compre online</strong><p>Garanta seu ingresso sem sair de casa.</p></article>
+      <article><span class="icon-seat"></span><strong>Escolha seu lugar</strong><p>Selecione os melhores assentos para voce.</p></article>
+      <article><span class="icon-combo"></span><strong>Combos promocionais</strong><p>Descontos exclusivos em combos selecionados.</p></article>
+      <article><span class="icon-card"></span><strong>Pagamento seguro</strong><p>Diversas formas de pagamento com seguranca.</p></article>
+      <article><span class="icon-gift"></span><strong>Clube do Cine</strong><p>Cadastre-se e ganhe beneficios exclusivos.</p></article>
+    </section>
+
+    <section class="content-section layout-two" id="sobre">
+      <div>
+        <p class="kicker">Rede de cinemas</p>
+        <h2>Uma base para conectar rede, unidades, salas, filmes e pessoas.</h2>
+        <p>Este front-end foi estruturado para conversar com o seu modelo: cada unidade possui contatos, salas, assentos e sessoes; cada sessao aponta para filme, sala, horario e classificacao; e os filmes podem ter elenco e direcao compartilhando as mesmas pessoas.</p>
+      </div>
+      <form class="newsletter" aria-label="Cadastro Clube do Cine">
+        <h3>Clube do Cine</h3>
+        <label>Nome<input type="text" placeholder="Seu nome" /></label>
+        <label>E-mail<input type="email" placeholder="voce@email.com" /></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/conta.js"></script>
+  <script src="js/app.js?v=11"></script>
+</body>
+</html>
+
+
+
+
