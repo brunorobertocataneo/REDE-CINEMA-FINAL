@@ -18,6 +18,12 @@
 
 > **Sobre as imagens:** a galeria abaixo apresenta **arquivos gráficos originais que já fazem parte do sistema**, não montagens nem capturas de telas. O repositório ainda não contém screenshots de execução; por isso, não são exibidos prints inventados.
 
+## Demonstração online
+
+[![Abrir demonstração](https://img.shields.io/badge/ABRIR-DEMONSTRA%C3%87%C3%83O-f5c451?style=for-the-badge&logo=github&logoColor=black)](https://brunorobertocataneo.github.io/REDE-CINEMA-FINAL/)
+
+O GitHub Pages executa a interface original com uma API simulada no navegador: catálogo, unidades, sessões, assentos, ingressos e painel de funcionários. A conta é fictícia e os dados da demo não são enviados ao MySQL; não há pagamentos ou emissão fiscal reais. A execução local continua usando Spring Boot e MySQL.
+
 ## Funcionalidades em destaque
 
 | 🎟️ Experiência do cliente | 🎞️ Gestão do cinema |
