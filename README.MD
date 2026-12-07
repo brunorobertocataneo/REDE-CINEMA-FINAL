@@ -1,22 +1,89 @@
-# Vision Cinemas - REDE-CINEMA
+<div align="center">
 
-Documentacao do projeto **REDE-CINEMA**, formado por uma API Java Spring Boot com banco MySQL e um front-end web estatico em HTML, CSS e JavaScript.
+<img src="REDE_CINEMA-FRONT-END/assets/logo.png" alt="Logo original do Vision Cinemas utilizada no projeto" width="190" />
 
-## Sumario
+# 🎬 Vision Cinemas
 
-- [Visao geral](#visao-geral)
-- [Tecnologias](#tecnologias)
-- [Estrutura de pastas](#estrutura-de-pastas)
-- [Pre-requisitos](#pre-requisitos)
-- [Configuracao do banco de dados](#configuracao-do-banco-de-dados)
-- [Como rodar a API](#como-rodar-a-api)
-- [Como rodar o front-end](#como-rodar-o-front-end)
-- [Credenciais e dados iniciais](#credenciais-e-dados-iniciais)
-- [Fluxos do sistema](#fluxos-do-sistema)
-- [Documentacao da API](#documentacao-da-api)
-- [Modelo de dados](#modelo-de-dados)
-- [Arquivos principais](#arquivos-principais)
-- [Solucoes para problemas comuns](#solucoes-para-problemas-comuns)
+**Plataforma acadêmica de cinema com catálogo, programação, reserva de assentos e painel de funcionários.**
+
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-6DB33F?logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Banco%20de%20dados-4479A1?logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
+![HTML](https://img.shields.io/badge/HTML%20%2B%20CSS-Interface-E34F26?logo=html5&logoColor=white)
+
+[**Conhecer as funcionalidades**](#funcionalidades-em-destaque) · [**Explorar o visual**](#identidade-visual-do-projeto) · [**Executar localmente**](#inicio-rapido) · [**Consultar a API**](#documentacao-da-api)
+
+</div>
+
+> **Sobre as imagens:** a galeria abaixo apresenta **arquivos gráficos originais que já fazem parte do sistema**, não montagens nem capturas de telas. O repositório ainda não contém screenshots de execução; por isso, não são exibidos prints inventados.
+
+## Funcionalidades em destaque
+
+| 🎟️ Experiência do cliente | 🎞️ Gestão do cinema |
+| --- | --- |
+| Escolha da unidade de cinema | Área exclusiva de funcionário |
+| Catálogo de filmes em cartaz | Cadastro e exclusão de filmes |
+| Consulta de programação e sessões | Configuração local da vitrine |
+| Seleção e compra de assentos | Gestão de sessões pela API |
+| Cadastro, login e meus ingressos | Integração com banco MySQL |
+
+## Identidade visual do projeto
+
+Estas imagens são **usadas pelo próprio front-end**, nos caminhos `assets/img/showcase` e `assets/img/poster`:
+
+<div align="center">
+<table>
+<tr>
+<td align="center" width="50%"><img src="REDE_CINEMA-FRONT-END/assets/img/showcase/mcqueen.png" width="290" alt="Arte de destaque do filme Carros utilizada na vitrine" /><br/><sub>Arte de destaque — Carros</sub></td>
+<td align="center" width="50%"><img src="REDE_CINEMA-FRONT-END/assets/img/showcase/espinossauro.png" width="290" alt="Arte de destaque do filme Jurassic Park III utilizada na vitrine" /><br/><sub>Arte de destaque — Jurassic Park III</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="REDE_CINEMA-FRONT-END/assets/img/poster/divertida-mente-2.jpeg" height="230" alt="Cartaz utilizado no catálogo de Divertida Mente 2" /><br/><sub>Cartaz do catálogo — Divertida Mente 2</sub></td>
+<td align="center"><img src="REDE_CINEMA-FRONT-END/assets/img/poster/planeta-dos-macacos-cartaz.jpeg" height="230" alt="Cartaz utilizado no catálogo de Planeta dos Macacos" /><br/><sub>Cartaz do catálogo — Planeta dos Macacos</sub></td>
+</tr>
+</table>
+</div>
+
+### Telas reais do sistema
+
+Para documentar a interface em execução, recomenda-se capturar e adicionar em `docs/screenshots/` as telas abaixo. **Os arquivos de captura ainda não existem no repositório**, portanto nenhuma imagem fictícia é exibida:
+
+| Tela | Arquivo HTML correspondente |
+| --- | --- |
+| Página inicial e vitrine | [`index.html`](REDE_CINEMA-FRONT-END/index.html) |
+| Programação e escolha de assentos | [`programacao.html`](REDE_CINEMA-FRONT-END/programacao.html) |
+| Meus ingressos | [`meus-ingressos.html`](REDE_CINEMA-FRONT-END/meus-ingressos.html) |
+| Painel de funcionários | [`funcionario.html`](REDE_CINEMA-FRONT-END/funcionario.html) |
+| Gestão de filmes | [`funcionario-filmes.html`](REDE_CINEMA-FRONT-END/funcionario-filmes.html) |
+
+> Ao registrar screenshots, utilize dados de demonstração e evite expor credenciais, informações pessoais ou URLs internas.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    C["Cliente / Funcionário"] --> W["Interface Web<br/>HTML + CSS + JavaScript"]
+    W -->|"Requisições HTTP / JSON"| A["API REST<br/>Java + Spring Boot"]
+    A --> J["Spring Data JPA / Hibernate"]
+    J --> M[("MySQL")]
+```
+
+A aplicação web está em `REDE_CINEMA-FRONT-END/`, enquanto a API Spring Boot está em `rede-cinema-api/`. O projeto também mantém uma implementação Java com classes DAO e telas Swing dentro da pasta do front-end.
+
+## Início rápido
+
+1. Clone o repositório: `git clone https://github.com/brunorobertocataneo/REDE-CINEMA-FINAL.git`.
+2. Inicie o **MySQL** e configure as variáveis `DB_USER` e `DB_PASSWORD` para o seu ambiente local.
+3. Execute a API com `cd rede-cinema-api` e `./mvnw spring-boot:run` (Linux/macOS) ou `.\mvnw.cmd spring-boot:run` (Windows PowerShell).
+4. Confira `http://localhost:8080/filmes` e abra `REDE_CINEMA-FRONT-END/index.html` com um servidor local (por exemplo, Live Server no VS Code).
+
+**Importante:** o HTML pode ser aberto sem o backend, mas cadastro, autenticação e compra de ingressos dependem da API. Veja as instruções completas abaixo.
+
+---
+
+<details>
+<summary><strong>📚 Documentação técnica detalhada — clique para expandir</strong></summary>
 
 ## Visao geral
 
@@ -764,3 +831,5 @@ Depois ajuste tambem o `API_URL` nos arquivos JavaScript do front-end para apont
 - O front-end usa `localStorage`; portanto, limpar dados do navegador remove login, unidade selecionada e ajustes locais da vitrine.
 - A vitrine editada pelo funcionario e armazenada localmente no navegador e nao no banco.
 - A API atual nao usa JWT ou sessao de servidor; o controle de login e feito pelo front-end com os dados retornados pela API.
+
+</details>
