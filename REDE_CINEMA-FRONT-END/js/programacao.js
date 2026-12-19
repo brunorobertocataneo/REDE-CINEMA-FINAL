@@ -53,6 +53,7 @@ const panelMovieTitle = document.querySelector('#panelMovieTitle');
 const panelSessionInfo = document.querySelector('#panelSessionInfo');
 const seatMap = document.querySelector('#seatMap');
 const checkoutButton = document.querySelector('#checkoutButton');
+const dateRow = document.querySelector('#dateRow');
 const timeRow = document.querySelector('#timeRow');
 const clientCheckout = document.querySelector('#clientCheckout');
 const snackList = document.querySelector('#snackList');
@@ -226,7 +227,7 @@ function montarDataAgenda(data, indice) {
     diaSemana,
     dia: new Intl.DateTimeFormat('pt-BR', { day: '2-digit' }).format(data),
     mes: new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(data).replace('.', ''),
-    iso: data.toISOString().slice(0, 10)
+    inicioDoDia: inicioDoDia(data).getTime()
   };
 }
 
@@ -258,7 +259,22 @@ function renderInformacoesFilme() {
 
 function renderDatasHorarios() {
   const datas = gerarDatasAgenda(3);
-  const primeiraSessao = sessoes[0];
+  dateRow.innerHTML = datas.map((data, index) => `
+    <button class="date-card ${index === 0 ? 'active' : ''}" type="button"
+        data-day="${data.inicioDoDia}" aria-pressed="${index === 0}">
+      <small>${data.diaSemana}</small>
+      <strong>${data.dia}</strong>
+      <span>${data.mes}</span>
+    </button>
+  `).join('');
+  renderHorariosDoDia(datas[0].inicioDoDia);
+}
+
+function renderHorariosDoDia(diaSelecionado) {
+  const sessoesDoDia = sessoes.filter((sessao) =>
+    sessao.inicio && inicioDoDia(new Date(sessao.inicio)).getTime() === diaSelecionado
+  );
+  const primeiraSessao = sessoesDoDia[0];
   const sala = primeiraSessao?.sala;
   const unidadeSessao = sala?.unidade;
   const endereco = unidadeSessao?.logradouro || unidadeAtual.endereco;
@@ -268,18 +284,10 @@ function renderDatasHorarios() {
   document.querySelector('.schedule-heading p').innerHTML = `${escapeHtml(endereco)}<br>${escapeHtml(bairro)}`;
   document.querySelector('.room-block h3').textContent = sala
     ? `Sala ${sala.numeroSala} - ${primeiraSessao.idioma} - ${primeiraSessao.tipoExibicao}`
-    : 'Sessoes indisponiveis para esta unidade';
-
-  document.querySelector('#dateRow').innerHTML = datas.map((data, index) => `
-    <button class="date-card ${index === 0 ? 'active' : ''}" type="button">
-      <small>${data.diaSemana}</small>
-      <strong>${data.dia}</strong>
-      <span>${data.mes}</span>
-    </button>
-  `).join('');
+    : 'Sessões indisponíveis para esta data';
 
   const sessoesTela = sessoes.length
-    ? sessoes.map((sessao) => ({ id: sessao.idSessao, horario: formatarHorario(sessao.inicio), sessao }))
+    ? sessoesDoDia.map((sessao) => ({ id: sessao.idSessao, horario: formatarHorario(sessao.inicio), sessao }))
     : horarios.map((horario) => ({ id: '', horario, sessao: null }));
 
   timeRow.innerHTML = sessoesTela.map((item) => `
@@ -440,6 +448,18 @@ function fecharPainelSessao() {
   seatPanel.classList.remove('open');
   seatPanel.setAttribute('aria-hidden', 'true');
 }
+
+dateRow.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-day]');
+  if (!button) return;
+
+  dateRow.querySelectorAll('[data-day]').forEach((dateButton) => {
+    const selecionado = dateButton === button;
+    dateButton.classList.toggle('active', selecionado);
+    dateButton.setAttribute('aria-pressed', String(selecionado));
+  });
+  renderHorariosDoDia(Number(button.dataset.day));
+});
 
 timeRow.addEventListener('click', (event) => {
   const button = event.target.closest('[data-time]');
