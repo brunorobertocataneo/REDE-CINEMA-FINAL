@@ -204,9 +204,21 @@ function aplicarDestaque(index) {
   heroTitle.innerHTML = destaque.titulo;
   heroCopy.textContent = destaque.descricao;
 
-  heroDots.innerHTML = destaques.map((_, dotIndex) => `
-    <button class="${dotIndex === destaqueAtual ? 'active' : ''}" type="button" data-slide="${dotIndex}" aria-label="Mostrar destaque ${dotIndex + 1}"></button>
-  `).join('');
+  if (heroDots.childElementCount !== destaques.length) {
+    heroDots.innerHTML = destaques.map((_, dotIndex) => `
+      <button type="button" data-slide="${dotIndex}" aria-label="Mostrar destaque ${dotIndex + 1}"></button>
+    `).join('');
+  }
+
+  heroDots.querySelectorAll('[data-slide]').forEach((button) => {
+    const ativo = Number(button.dataset.slide) === destaqueAtual;
+    button.classList.toggle('active', ativo);
+    if (ativo) {
+      button.setAttribute('aria-current', 'true');
+    } else {
+      button.removeAttribute('aria-current');
+    }
+  });
 }
 
 function renderDestaque(index = 0, animar = true) {
