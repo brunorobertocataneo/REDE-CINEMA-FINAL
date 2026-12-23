@@ -49,9 +49,14 @@
     if(p==='/ingressos'&&method==='POST'){
       const sessao=sessions().find(s=>s.idSessao===Number(body.idSessao));
       const assento=sessao&&seats(sessao.sala.idSala).find(a=>a.idAssento===Number(body.idAssento));
-      if(!assento||tickets().some(t=>t.sessao.idSessao===sessao.idSessao&&t.assento.idAssento===assento.idAssento))return new Response('Assento indisponivel na demonstracao',{status:409});
-      const ticket={idIngresso:Date.now(),sessao,assento,valorPago:32,statusIngresso:'Vendido'};
-      write('tickets',[...tickets(),ticket]);return json(ticket,201);
+      const comprados = tickets();
+      if(!assento||comprados.some(t=>t.sessao.idSessao===sessao.idSessao&&t.assento.idAssento===assento.idAssento))return new Response('Assento indisponivel na demonstracao',{status:409});
+      const idIngresso = comprados.reduce(
+        (proximo, ticket) => Math.max(proximo, Number(ticket.idIngresso) + 1),
+        Date.now()
+      );
+      const ticket={idIngresso,sessao,assento,valorPago:32,statusIngresso:'Vendido'};
+      write('tickets',[...comprados,ticket]);return json(ticket,201);
     }
     if(p.startsWith('/auth/'))return json(p.includes('/funcionario/')?employee:user);
     return json({erro:'Operacao nao disponivel na demonstracao'},404);
