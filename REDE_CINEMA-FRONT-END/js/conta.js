@@ -52,6 +52,15 @@ function renderContaUsuario() {
       const aberto = menu.classList.toggle('open');
       trigger.setAttribute('aria-expanded', String(aberto));
     });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
+
+      event.preventDefault();
+      menu.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    });
   }
 
   const logout = container.querySelector('[data-logout]');
