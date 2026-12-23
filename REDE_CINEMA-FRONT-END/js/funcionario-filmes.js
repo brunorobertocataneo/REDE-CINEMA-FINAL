@@ -5,6 +5,7 @@ if (localStorage.getItem('visionFuncionarioLogado') !== 'true') {
 }
 
 const form = document.querySelector('#movieForm');
+const submitButton = form.querySelector('button[type="submit"]');
 const feedback = document.querySelector('#movieFeedback');
 const previewTitle = document.querySelector('#previewTitle');
 const previewPoster = document.querySelector('#previewPoster');
@@ -121,6 +122,7 @@ form.addEventListener('input', atualizarPrevia);
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (submitButton.disabled) return;
   mostrarFeedback('');
 
   if (!form.checkValidity()) {
@@ -134,6 +136,7 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
+  submitButton.disabled = true;
   try {
     const resposta = await fetch(`${API_URL}/filmes`, {
       method: 'POST',
@@ -153,6 +156,8 @@ form.addEventListener('submit', async (event) => {
     await carregarFilmes();
   } catch (erro) {
     mostrarFeedback(erro.message || 'Erro ao salvar filme.');
+  } finally {
+    submitButton.disabled = false;
   }
 });
 
