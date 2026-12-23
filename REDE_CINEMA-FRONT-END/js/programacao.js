@@ -577,7 +577,7 @@ async function finalizarCompra() {
   }
 
   if (!assentosDaSala.length || typeof assentosDaSala[0]?.idAssento !== 'number') {
-    await carregarAssentos(sessaoAtual);
+    [assentosDaSala, assentosDisponiveis] = await carregarAssentos(sessaoAtual);
   }
 
   checkoutButton.disabled = true;
@@ -636,7 +636,7 @@ async function finalizarCompra() {
 
     salvarNotaLocal(nota);
     assentosSelecionados = new Set();
-    await carregarAssentos(sessaoAtual);
+    [assentosDaSala, assentosDisponiveis] = await carregarAssentos(sessaoAtual);
     renderNotaFiscal(nota);
     checkoutButton.textContent = 'Compra finalizada - Ver meus ingressos';
     reservaConcluida = true;
