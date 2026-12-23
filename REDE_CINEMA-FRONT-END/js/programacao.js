@@ -44,6 +44,7 @@ let assentosSelecionados = new Set();
 let filme = filmeFallback;
 let sessoes = [];
 let sessaoAtual = null;
+let pedidoDeAssentos = 0;
 let assentosDaSala = [];
 let assentosDisponiveis = [];
 let reservaConcluida = false;
@@ -174,9 +175,7 @@ async function carregarSessoes() {
 
 async function carregarAssentos(sessao) {
   if (!sessao || !sessao.sala) {
-    assentosDaSala = [];
-    assentosDisponiveis = [];
-    return;
+    return [[], []];
   }
 
   const salaId = sessao.sala.idSala;
@@ -189,11 +188,9 @@ async function carregarAssentos(sessao) {
     ]);
 
     if (!todosResposta.ok || !disponiveisResposta.ok) throw new Error('Assentos indisponiveis');
-    assentosDaSala = await todosResposta.json();
-    assentosDisponiveis = await disponiveisResposta.json();
+    return await Promise.all([todosResposta.json(), disponiveisResposta.json()]);
   } catch (erro) {
-    assentosDaSala = [];
-    assentosDisponiveis = [];
+    return [[], []];
   }
 }
 
@@ -421,6 +418,7 @@ function voltarParaAssentos() {
 async function abrirPainelSessao(horario, sessaoId) {
   if (!exigirLoginParaCompra()) return;
 
+  const pedido = ++pedidoDeAssentos;
   assentosSelecionados = new Set();
   carrinhoProdutos = new Map();
   etapaCheckout = 'assentos';
@@ -431,7 +429,11 @@ async function abrirPainelSessao(horario, sessaoId) {
   document.querySelector('.seat-legend').hidden = false;
   invoiceMini.hidden = true;
   sessaoAtual = sessoes.find((sessao) => sessao.idSessao === Number(sessaoId)) || sessoes.find((sessao) => formatarHorario(sessao.inicio) === horario) || sessoes[0] || null;
-  await carregarAssentos(sessaoAtual);
+  const [todosAssentos, assentosLivres] = await carregarAssentos(sessaoAtual);
+  if (pedido !== pedidoDeAssentos) return;
+
+  assentosDaSala = todosAssentos;
+  assentosDisponiveis = assentosLivres;
 
   const sala = sessaoAtual?.sala;
   const unidade = sala?.unidade;
@@ -445,6 +447,7 @@ async function abrirPainelSessao(horario, sessaoId) {
 }
 
 function fecharPainelSessao() {
+  pedidoDeAssentos++;
   seatPanel.classList.remove('open');
   seatPanel.setAttribute('aria-hidden', 'true');
 }
