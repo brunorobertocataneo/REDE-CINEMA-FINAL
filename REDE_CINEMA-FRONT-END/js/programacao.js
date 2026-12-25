@@ -313,7 +313,9 @@ function exigirLoginParaCompra() {
     return true;
   }
 
-  const retorno = encodeURIComponent(`programacao.html?id=${movieId}`);
+  const consulta = new URLSearchParams({ id: movieId, unidade: unidadeAtual.nome });
+  if (unidadeAtual.dbId) consulta.set('unidadeId', unidadeAtual.dbId);
+  const retorno = encodeURIComponent(`programacao.html?${consulta}`);
   window.location.href = `login.html?redirect=${retorno}`;
   return false;
 }
