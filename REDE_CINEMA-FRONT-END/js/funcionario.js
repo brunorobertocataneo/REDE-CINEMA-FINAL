@@ -92,7 +92,8 @@ function assentosOcupadosDaSessao() {
     '6-19:30': ['B4', 'C3', 'E7']
   };
 
-  return new Set([...(extras[chave] || []), ...ocupadosBase]);
+  const noCarrinho = carrinho.filter((item) => item.sessaoChave === chave);
+  return new Set([...(extras[chave] || []), ...ocupadosBase, ...noCarrinho.map((item) => item.assento)]);
 }
 
 function renderMapaAssentos() {
@@ -183,14 +184,16 @@ function adicionarIngresso() {
   const tipoSelecionado = ticketType.options[ticketType.selectedIndex];
   const assento = assentoSelecionado;
 
-  if (!sessao || !ticketSession.value || !assento) {
+  if (!sessao || !ticketSession.value || !assento || assentosOcupadosDaSessao().has(assento)) {
     ticketFeedback.textContent = 'Escolha uma poltrona livre no mapa de assentos.';
     ticketFeedback.classList.remove('success');
     return;
   }
 
   carrinho.push({
-    id: `ingresso-${Date.now()}`,
+    id: `ingresso-${ticketMovie.value}-${ticketSession.value}-${assento}`,
+    sessaoChave: `${ticketMovie.value}-${ticketSession.value}`,
+    assento,
     nome: `Ingresso - ${sessao.filme}`,
     descricao: `${sessao.sala} - ${sessao.formato} - ${ticketSession.value} - Assento ${assento} - ${tipoSelecionado.value}`,
     preco: Number(tipoSelecionado.dataset.price),
@@ -210,6 +213,7 @@ function removerProduto(id) {
 
   itemCarrinho.quantidade -= 1;
   carrinho = carrinho.filter((item) => item.quantidade > 0);
+  if (itemCarrinho.sessaoChave) renderMapaAssentos();
   renderCarrinho();
 }
 
