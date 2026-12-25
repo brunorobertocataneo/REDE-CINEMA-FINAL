@@ -174,12 +174,21 @@ saveButton.addEventListener('click', () => {
     return;
   }
 
-  localStorage.setItem(SHOWCASE_STORAGE_KEY, JSON.stringify(collectSlides()));
-  showFeedback('Vitrine salva. Recarregue a home para ver a alteracao.', true);
+  try {
+    localStorage.setItem(SHOWCASE_STORAGE_KEY, JSON.stringify(collectSlides()));
+    showFeedback('Vitrine salva. Recarregue a home para ver a alteracao.', true);
+  } catch (erro) {
+    showFeedback('Não foi possível salvar a vitrine neste navegador.');
+  }
 });
 
 resetButton.addEventListener('click', () => {
-  localStorage.removeItem(SHOWCASE_STORAGE_KEY);
+  try {
+    localStorage.removeItem(SHOWCASE_STORAGE_KEY);
+  } catch (erro) {
+    showFeedback('Não foi possível restaurar a vitrine neste navegador.');
+    return;
+  }
   renderForm(defaultSlides.map((slide) => ({ ...slide })));
   showFeedback('Vitrine restaurada para o padrao.', true);
 });
