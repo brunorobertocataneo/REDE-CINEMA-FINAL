@@ -32,7 +32,10 @@
     if(p==='/cadastros/unidades')return json(units);
     if(p==='/filmes'&&method==='GET')return json(films());
     if(p==='/filmes'&&method==='POST'){
-      const next={idFilme:Math.max(0,...films().map(f=>f.idFilme))+1,tituloBrasil:safeText(body.tituloBrasil),tituloOriginal:safeText(body.tituloOriginal),sinopse:safeText(body.sinopse),generoDescricao:safeText(body.generoDescricao),direcao:safeText(body.direcao),duracaoMinutos:Number(body.duracaoMinutos)||90,classificacaoIndicativa:safeText(body.classificacaoIndicativa)||'Livre',imagemPoster:'assets/logo.png'};
+      const idsAtivos = films().map(filme => filme.idFilme);
+      const idsComIngressos = tickets().map(ticket => ticket.sessao?.filme?.idFilme || 0);
+      const idFilme = Math.max(0, ...idsAtivos, ...idsComIngressos) + 1;
+      const next={idFilme,tituloBrasil:safeText(body.tituloBrasil),tituloOriginal:safeText(body.tituloOriginal),sinopse:safeText(body.sinopse),generoDescricao:safeText(body.generoDescricao),direcao:safeText(body.direcao),duracaoMinutos:Number(body.duracaoMinutos)||90,classificacaoIndicativa:safeText(body.classificacaoIndicativa)||'Livre',imagemPoster:'assets/logo.png'};
       write('films',[...films(),next]);return json(next,201);
     }
     if(/^\/filmes\/\d+$/.test(p)){
