@@ -168,8 +168,12 @@ document.querySelector('#employeeLogout')?.addEventListener('click', () => {
   window.location.href = 'funcionario-login.html';
 });
 
-previewPoster.addEventListener('error', () => { previewPoster.src = 'assets/logo.png'; });
-previewHero.addEventListener('error', () => { previewHero.src = 'assets/logo.png'; });
+const logoDaPrevia = new URL('assets/logo.png', document.baseURI).href;
+for (const imagem of [previewPoster, previewHero]) {
+  imagem.addEventListener('error', () => {
+    if (imagem.src !== logoDaPrevia) imagem.src = logoDaPrevia;
+  });
+}
 
 atualizarPrevia();
 carregarFilmes();
