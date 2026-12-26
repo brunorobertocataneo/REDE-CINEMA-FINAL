@@ -83,18 +83,31 @@ function normalizarTexto(valor = '') {
 }
 
 function obterUnidadeSalva() {
+  let salva;
   try {
-    const salva = JSON.parse(localStorage.getItem(UNIDADE_STORAGE_KEY));
-    const nome = params.get('unidade') || salva?.nome || salva?.cidade;
-    const id = Number(params.get('unidadeId') || salva?.dbId || salva?.id);
-    return unidades.find((unidade) => unidade.dbId === id || unidade.id === id || normalizarTexto(unidade.nome) === normalizarTexto(nome)) || unidades[0];
-  } catch (erro) {
-    return unidades[0];
+    salva = JSON.parse(localStorage.getItem(UNIDADE_STORAGE_KEY));
+  } catch {
+    // A unidade informada no endereço continua disponível.
   }
+
+  const buscarNome = (nome) => nome && unidades.find(unidade =>
+    normalizarTexto(unidade.nome) === normalizarTexto(nome));
+  const buscarId = (id, campo) => id && unidades.find(unidade => unidade[campo] === Number(id));
+  return buscarNome(params.get('unidade'))
+    || buscarId(params.get('unidadeId'), 'dbId')
+    || buscarId(params.get('unidadeId'), 'id')
+    || buscarNome(salva?.nome || salva?.cidade)
+    || buscarId(salva?.dbId, 'dbId')
+    || buscarId(salva?.id, 'id')
+    || unidades[0];
 }
 
 function salvarUnidadeAtual() {
-  localStorage.setItem(UNIDADE_STORAGE_KEY, JSON.stringify(unidadeAtual));
+  try {
+    localStorage.setItem(UNIDADE_STORAGE_KEY, JSON.stringify(unidadeAtual));
+  } catch {
+    // A programação continua disponível na unidade atual.
+  }
 }
 
 async function carregarUnidadesDaApi() {
