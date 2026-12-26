@@ -230,7 +230,17 @@ function montarDataAgenda(data, indice) {
 
 function gerarDatasAgenda(quantidade = 3) {
   const hoje = inicioDoDia();
-  return Array.from({ length: quantidade }, (_, index) => montarDataAgenda(adicionarDias(hoje, index), index));
+  const dias = new Set(Array.from({ length: quantidade }, (_, index) => adicionarDias(hoje, index).getTime()));
+  for (const sessao of sessoes) {
+    if (!sessao.inicio) continue;
+    const dia = inicioDoDia(new Date(sessao.inicio)).getTime();
+    if (dia >= hoje.getTime()) dias.add(dia);
+  }
+
+  return [...dias].sort((a, b) => a - b).map((dia) => {
+    const rotulo = dia === hoje.getTime() ? 0 : dia === adicionarDias(hoje, 1).getTime() ? 1 : 2;
+    return montarDataAgenda(new Date(dia), rotulo);
+  });
 }
 
 function formatarMoeda(valor) {
