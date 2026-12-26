@@ -75,7 +75,11 @@ function obterUnidadeSalva() {
 }
 
 function salvarUnidadeSelecionada(unidade) {
-  localStorage.setItem(UNIDADE_STORAGE_KEY, JSON.stringify(unidade));
+  try {
+    localStorage.setItem(UNIDADE_STORAGE_KEY, JSON.stringify(unidade));
+  } catch {
+    // A seleção continua disponível nesta página.
+  }
   window.dispatchEvent(new CustomEvent('vision:unidade-alterada', { detail: unidade }));
 }
 
