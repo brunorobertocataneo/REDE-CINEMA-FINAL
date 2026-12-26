@@ -29,7 +29,8 @@ function formatarMoeda(valor) {
 }
 
 function renderVazio(mensagem) {
-  ticketsGrid.innerHTML = `<article class="ticket-summary empty-ticket"><h3>${mensagem}</h3><a class="ticket-button" href="index.html#filmes">Ver filmes</a></article>`;
+  ticketsGrid.innerHTML = `<article class="ticket-summary empty-ticket"><h3></h3><a class="ticket-button" href="index.html#filmes">Ver filmes</a></article>`;
+  ticketsGrid.querySelector('h3').textContent = mensagem;
 }
 
 function renderIngressos(ingressos) {
