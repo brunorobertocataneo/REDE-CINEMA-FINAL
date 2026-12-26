@@ -591,24 +591,25 @@ async function finalizarCompra() {
     return;
   }
 
-  if (!sessaoAtual) {
-    await carregarSessoes();
-    sessaoAtual = sessoes[0] || null;
-  }
-
-  if (!sessaoAtual) {
-    checkoutButton.textContent = 'Sessao indisponivel. Recarregue a pagina';
-    return;
-  }
-
-  if (!assentosDaSala.length || typeof assentosDaSala[0]?.idAssento !== 'number') {
-    [assentosDaSala, assentosDisponiveis] = await carregarAssentos(sessaoAtual);
-  }
-
+  if (checkoutButton.disabled) return;
   checkoutButton.disabled = true;
   checkoutButton.textContent = 'Processando pagamento...';
 
   try {
+    if (!sessaoAtual) {
+      await carregarSessoes();
+      sessaoAtual = sessoes[0] || null;
+    }
+
+    if (!sessaoAtual) {
+      checkoutButton.textContent = 'Sessao indisponivel. Recarregue a pagina';
+      return;
+    }
+
+    if (!assentosDaSala.length || typeof assentosDaSala[0]?.idAssento !== 'number') {
+      [assentosDaSala, assentosDisponiveis] = await carregarAssentos(sessaoAtual);
+    }
+
     const totais = calcularTotais();
     const codigosAssentos = Array.from(assentosSelecionados);
     const itensNota = [
