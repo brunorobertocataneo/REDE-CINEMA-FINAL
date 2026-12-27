@@ -61,11 +61,15 @@ function montarPayload() {
   };
 }
 
+let pedidoDeFilmes = 0;
+
 async function carregarFilmes() {
+  const pedido = ++pedidoDeFilmes;
   try {
     const resposta = await fetch(`${API_URL}/filmes`);
     if (!resposta.ok) throw new Error('Nao foi possivel carregar filmes');
     const filmes = await resposta.json();
+    if (pedido !== pedidoDeFilmes) return;
     const ultimos = filmes.slice(-5).reverse();
 
     movieAdminList.innerHTML = ultimos.map((filme) => {
@@ -88,6 +92,7 @@ async function carregarFilmes() {
       `;
     }).join('');
   } catch (erro) {
+    if (pedido !== pedidoDeFilmes) return;
     movieAdminList.innerHTML = '<p class="login-feedback">Nao foi possivel carregar a lista de filmes.</p>';
   }
 }
