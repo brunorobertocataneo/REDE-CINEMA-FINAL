@@ -34,12 +34,15 @@ function renderVazio(mensagem) {
 }
 
 function renderIngressos(ingressos) {
-  if (!ingressos.length) {
+  const registros = Array.isArray(ingressos)
+    ? ingressos.filter(item => item && typeof item === 'object' && item.idIngresso != null)
+    : [];
+  if (!registros.length) {
     renderVazio('Voce ainda nao comprou ingressos.');
     return;
   }
 
-  ticketsGrid.innerHTML = ingressos.map((ingresso) => {
+  ticketsGrid.innerHTML = registros.map((ingresso) => {
     const sessao = ingresso.sessao || {};
     const filme = sessao.filme || {};
     const sala = sessao.sala || {};
