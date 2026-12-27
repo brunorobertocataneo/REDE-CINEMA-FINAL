@@ -549,9 +549,13 @@ snackList.addEventListener('click', (event) => {
 });
 
 function salvarNotaLocal(nota) {
-  const notas = JSON.parse(localStorage.getItem('notasFiscais') || '[]');
-  notas.unshift(nota);
-  localStorage.setItem('notasFiscais', JSON.stringify(notas.slice(0, 20)));
+  try {
+    const salvas = JSON.parse(localStorage.getItem('notasFiscais') || '[]');
+    const notas = Array.isArray(salvas) ? salvas : [];
+    localStorage.setItem('notasFiscais', JSON.stringify([nota, ...notas].slice(0, 20)));
+  } catch {
+    // A compra já foi confirmada, e o recibo ainda pode ser exibido na página.
+  }
 }
 
 function gerarNumeroNota() {
