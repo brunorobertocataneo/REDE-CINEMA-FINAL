@@ -344,6 +344,8 @@ function exigirLoginParaCompra() {
 }
 
 function renderAssentos() {
+  const foco = document.activeElement;
+  const codigoEmFoco = seatMap.contains(foco) ? foco.dataset.seat : null;
   const disponiveis = new Set(assentosDisponiveis.map((assento) => assento.idAssento));
   const baseAssentos = assentosDaSala.length
     ? assentosDaSala
@@ -355,10 +357,15 @@ function renderAssentos() {
     const codigo = `${assento.fila}${assento.numero}`;
     const livre = assentosDaSala.length ? disponiveis.has(assento.idAssento) : true;
     const estado = !livre ? 'occupied' : assentosSelecionados.has(codigo) ? 'selected' : 'available';
-    return `<button class="seat ${estado}" type="button" data-seat="${codigo}" data-seat-id="${assento.idAssento}" ${estado === 'occupied' ? 'disabled' : ''} aria-label="Fila ${assento.fila}, poltrona ${assento.numero}">${codigo}</button>`;
+    return `<button class="seat ${estado}" type="button" data-seat="${codigo}" data-seat-id="${assento.idAssento}" ${estado === 'occupied' ? 'disabled' : `aria-pressed="${estado === 'selected'}"`} aria-label="Fila ${assento.fila}, poltrona ${assento.numero}">${codigo}</button>`;
   });
 
   seatMap.innerHTML = assentos.join('');
+  if (codigoEmFoco) {
+    const novoBotao = [...seatMap.querySelectorAll('button:not(:disabled)')]
+      .find(botao => botao.dataset.seat === codigoEmFoco);
+    novoBotao?.focus();
+  }
   const assentosTexto = Array.from(assentosSelecionados).sort().join(', ');
   checkoutButton.textContent = assentosSelecionados.size
     ? `Continuar compra - Assento${assentosSelecionados.size > 1 ? 's' : ''} ${assentosTexto}`
