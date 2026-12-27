@@ -190,8 +190,7 @@ function carregarVitrinePersonalizada() {
         posicao: slide.posicao || 'center top',
         tamanho: slide.tamanho || 'cover'
       }));
-  } catch (erro) {
-    localStorage.removeItem(SHOWCASE_STORAGE_KEY);
+  } catch {
     return null;
   }
 }
