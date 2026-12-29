@@ -28,6 +28,11 @@ function formatarMoeda(valor) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor || 0);
 }
 
+function escaparTexto(valor) {
+  const entidades = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(valor).replace(/[&<>"']/g, (caractere) => entidades[caractere]);
+}
+
 function renderVazio(mensagem) {
   ticketsGrid.innerHTML = `<article class="ticket-summary empty-ticket"><h3></h3><a class="ticket-button" href="index.html#filmes">Ver filmes</a></article>`;
   ticketsGrid.querySelector('h3').textContent = mensagem;
@@ -52,15 +57,15 @@ function renderIngressos(ingressos) {
     return `
       <article class="ticket-summary">
         <div class="ticket-summary-top">
-          <span class="rating small">${ingresso.statusIngresso || 'Vendido'}</span>
-          <strong>#${ingresso.idIngresso}</strong>
+          <span class="rating small">${escaparTexto(ingresso.statusIngresso || 'Vendido')}</span>
+          <strong>#${escaparTexto(ingresso.idIngresso)}</strong>
         </div>
-        <h3>${filme.tituloBrasil || filme.tituloOriginal || 'Filme'}</h3>
-        <p>${unidade.nomeFantasia || 'Grupo Cine'} - ${unidade.cidade || 'Cacador'}</p>
+        <h3>${escaparTexto(filme.tituloBrasil || filme.tituloOriginal || 'Filme')}</h3>
+        <p>${escaparTexto(unidade.nomeFantasia || 'Grupo Cine')} - ${escaparTexto(unidade.cidade || 'Cacador')}</p>
         <div class="ticket-summary-grid">
           <span><small>Sessao</small><strong>${sessao.inicio ? formatarDataHora(sessao.inicio) : '-'}</strong></span>
-          <span><small>Sala</small><strong>${sala.numeroSala || '-'}</strong></span>
-          <span><small>Assento</small><strong>${assento.fila || ''}${assento.numero || ''}</strong></span>
+          <span><small>Sala</small><strong>${escaparTexto(sala.numeroSala || '-')}</strong></span>
+          <span><small>Assento</small><strong>${escaparTexto(assento.fila || '')}${escaparTexto(assento.numero || '')}</strong></span>
           <span><small>Valor</small><strong>${formatarMoeda(ingresso.valorPago)}</strong></span>
         </div>
       </article>
