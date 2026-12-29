@@ -69,10 +69,18 @@ function loadSlides() {
   try {
     const saved = JSON.parse(localStorage.getItem(SHOWCASE_STORAGE_KEY));
     if (Array.isArray(saved) && saved.length) {
-      return defaultSlides.map((slide, index) => ({ ...slide, ...(saved[index] || {}) }));
+      return defaultSlides.map((slide, index) => {
+        const stored = saved[index];
+        if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return { ...slide };
+        return {
+          ...slide,
+          ...stored,
+          titulo: typeof stored.titulo === 'string' ? stored.titulo : slide.titulo
+        };
+      });
     }
   } catch (error) {
-    localStorage.removeItem(SHOWCASE_STORAGE_KEY);
+    // Dados inválidos não impedem que o editor abra com a vitrine padrão.
   }
   return defaultSlides.map((slide) => ({ ...slide }));
 }
