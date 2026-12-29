@@ -338,6 +338,8 @@ if (unitTrigger) unitTrigger.addEventListener('click', (event) => {
     if (!button) return;
     escolherUnidadePorId(button.dataset.unitId);
     fecharMenuUnidade();
+    if (container === headerUnitDropdown) unitTrigger?.focus();
+    else container.querySelector(`[data-unit-id="${unidadeAtual.id}"]`)?.focus();
   });
 });
 
@@ -346,7 +348,10 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') fecharMenuUnidade();
+  if (event.key !== 'Escape' || !headerUnitMenu?.classList.contains('open')) return;
+  const focoNoMenu = headerUnitMenu.contains(document.activeElement);
+  fecharMenuUnidade();
+  if (focoNoMenu) unitTrigger?.focus();
 });
 
 heroDots.addEventListener('click', (event) => {
