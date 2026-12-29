@@ -20,7 +20,8 @@ function renderContaUsuario() {
   if (!container) return;
 
   const usuario = obterUsuarioLogado();
-  if (!usuario || !usuario.nome) {
+  const nome = typeof usuario?.nome === 'string' ? usuario.nome.trim() : '';
+  if (!nome) {
     container.innerHTML = `
       <a class="login-button" href="login.html">
         <i data-lucide="user"></i>
@@ -28,7 +29,7 @@ function renderContaUsuario() {
       </a>
     `;
   } else {
-    const primeiroNome = usuario.nome.split(' ')[0];
+    const primeiroNome = nome.split(/\s+/)[0];
     container.innerHTML = `
       <div class="account-menu">
         <button class="account-trigger" type="button" aria-expanded="false">
