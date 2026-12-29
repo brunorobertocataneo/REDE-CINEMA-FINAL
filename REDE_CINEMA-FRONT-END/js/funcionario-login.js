@@ -93,9 +93,7 @@ document.querySelectorAll('.password-toggle').forEach((button) => {
     button.setAttribute('aria-label', showPassword ? 'Ocultar senha' : 'Mostrar senha');
     button.innerHTML = `<i data-lucide="${showPassword ? 'eye-off' : 'eye'}"></i>`;
 
-    setupEmployeeInputLimits();
-
-if (window.lucide) {
+    if (window.lucide) {
       lucide.createIcons();
     }
   });
