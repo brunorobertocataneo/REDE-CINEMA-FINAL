@@ -70,6 +70,10 @@ async function carregarFilmes() {
     if (!resposta.ok) throw new Error('Nao foi possivel carregar filmes');
     const filmes = await resposta.json();
     if (pedido !== pedidoDeFilmes) return;
+    if (!filmes.length) {
+      movieAdminList.innerHTML = '<p class="login-feedback">Nenhum filme cadastrado.</p>';
+      return;
+    }
     const ultimos = filmes.slice(-5).reverse();
 
     movieAdminList.innerHTML = ultimos.map((filme) => {
