@@ -231,6 +231,10 @@ function renderDestaque(index = 0, animar = true) {
   }
 
   if (animandoDestaque || index === destaqueAtual) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    aplicarDestaque(index);
+    return;
+  }
   animandoDestaque = true;
 
   heroContent.classList.add('is-leaving');
