@@ -541,6 +541,8 @@ snackList.addEventListener('click', (event) => {
   const id = Number(plus?.dataset.snackPlus || minus?.dataset.snackMinus);
   if (!id) return;
 
+  const controle = plus || minus;
+  const restaurarFoco = document.activeElement === controle;
   const produto = produtosBomboniere.find((item) => item.id === id);
   const atual = carrinhoProdutos.get(id) || { ...produto, quantidade: 0 };
   atual.quantidade += plus ? 1 : -1;
@@ -553,6 +555,10 @@ snackList.addEventListener('click', (event) => {
 
   renderProdutosCheckout();
   renderResumoCheckout();
+  if (restaurarFoco) {
+    const atributo = plus ? 'data-snack-plus' : 'data-snack-minus';
+    snackList.querySelector(`[${atributo}="${id}"]`)?.focus();
+  }
 });
 
 function salvarNotaLocal(nota) {
