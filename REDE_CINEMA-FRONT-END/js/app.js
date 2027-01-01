@@ -263,7 +263,7 @@ function destaqueAnterior() {
 
 function reiniciarTimerDestaque() {
   window.clearInterval(destaqueTimer);
-  if (destaques.length > 1) {
+  if (!document.hidden && destaques.length > 1) {
     destaqueTimer = window.setInterval(proximoDestaque, 6000);
   }
 }
@@ -357,6 +357,8 @@ document.addEventListener('keydown', (event) => {
   fecharMenuUnidade();
   if (focoNoMenu) unitTrigger?.focus();
 });
+
+document.addEventListener('visibilitychange', reiniciarTimerDestaque);
 
 heroDots.addEventListener('click', (event) => {
   const button = event.target.closest('[data-slide]');
