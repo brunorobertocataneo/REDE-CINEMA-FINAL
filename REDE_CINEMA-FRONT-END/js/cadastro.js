@@ -1,5 +1,7 @@
 const API_URL = 'http://localhost:8080';
 const signupForm = document.querySelector('#signupForm');
+const cadastroButton = signupForm.querySelector('[type="submit"]');
+let cadastrando = false;
 const nomeInput = document.querySelector('#nome');
 const cpfInput = document.querySelector('#cpf');
 const emailInput = document.querySelector('#emailCadastro');
@@ -44,6 +46,7 @@ document.querySelectorAll('.password-toggle').forEach((button) => {
 
 signupForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (cadastrando) return;
 
   const cpfLimpo = somenteNumeros(cpfInput.value);
 
@@ -84,6 +87,8 @@ signupForm.addEventListener('submit', async (event) => {
     senha: senhaInput.value
   };
 
+  cadastrando = true;
+  cadastroButton.disabled = true;
   mostrarFeedback('Criando cadastro...');
 
   try {
@@ -105,6 +110,8 @@ signupForm.addEventListener('submit', async (event) => {
       window.location.href = 'index.html';
     }, 600);
   } catch (erro) {
+    cadastrando = false;
+    cadastroButton.disabled = false;
     mostrarFeedback(erro.message);
   }
 });
