@@ -163,11 +163,14 @@ async function carregarFilmes() {
     return;
   }
 
-  destaques = filmesParaDestaque.slice(0, 4).map((filme, index) => ({
+  const filmesDaVitrine = filmesParaDestaque.length
+    ? filmesParaDestaque
+    : filmes.filter((filme) => filme.showcase || filme.poster);
+  destaques = filmesDaVitrine.slice(0, 4).map((filme, index) => ({
     kicker: index === 0 ? 'Em cartaz' : filme.subtitulo,
     titulo: escapeHtml(filme.titulo).replace(': ', '<br>'),
     descricao: filme.descricao,
-    imagem: filme.showcase,
+    imagem: filme.showcase || filme.poster,
     posicao: filme.posicao,
     tamanho: filme.tamanho
   }));
