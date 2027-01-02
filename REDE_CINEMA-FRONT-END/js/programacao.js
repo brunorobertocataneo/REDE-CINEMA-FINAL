@@ -451,7 +451,10 @@ function voltarParaAssentos() {
   renderAssentos();
 }
 
-async function abrirPainelSessao(horario, sessaoId) {
+const botaoFecharPainel = document.querySelector('.close-panel');
+let acionadorDoPainel = null;
+
+async function abrirPainelSessao(horario, sessaoId, acionador) {
   if (!exigirLoginParaCompra()) return;
 
   const pedido = ++pedidoDeAssentos;
@@ -480,12 +483,16 @@ async function abrirPainelSessao(horario, sessaoId) {
   renderAssentos();
   seatPanel.classList.add('open');
   seatPanel.setAttribute('aria-hidden', 'false');
+  acionadorDoPainel = acionador;
+  botaoFecharPainel.focus();
 }
 
 function fecharPainelSessao() {
   pedidoDeAssentos++;
   seatPanel.classList.remove('open');
   seatPanel.setAttribute('aria-hidden', 'true');
+  if (acionadorDoPainel?.isConnected) acionadorDoPainel.focus();
+  acionadorDoPainel = null;
 }
 
 dateRow.addEventListener('click', (event) => {
@@ -503,7 +510,7 @@ dateRow.addEventListener('click', (event) => {
 timeRow.addEventListener('click', (event) => {
   const button = event.target.closest('[data-time]');
   if (!button) return;
-  abrirPainelSessao(button.dataset.time, button.dataset.sessionId);
+  abrirPainelSessao(button.dataset.time, button.dataset.sessionId, button);
 });
 
 seatMap.addEventListener('click', (event) => {
@@ -520,7 +527,14 @@ seatMap.addEventListener('click', (event) => {
   renderAssentos();
 });
 
-document.querySelector('.close-panel').addEventListener('click', fecharPainelSessao);
+botaoFecharPainel.addEventListener('click', fecharPainelSessao);
+
+seatPanel.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && seatPanel.classList.contains('open')) {
+    event.preventDefault();
+    fecharPainelSessao();
+  }
+});
 
 seatPanel.addEventListener('click', (event) => {
   if (event.target === seatPanel) {
