@@ -178,9 +178,13 @@ async function carregarSessoes() {
     const resposta = await fetch(`${API_URL}/sessoes?${query.toString()}`);
     if (!resposta.ok) throw new Error('Sessoes nao encontradas');
     const dados = await resposta.json();
+    const validas = Array.isArray(dados) ? dados.filter((sessao) =>
+      sessao?.idSessao != null && sessao.sala &&
+      typeof sessao.inicio === 'string' && Number.isFinite(Date.parse(sessao.inicio))
+    ) : [];
     sessoes = unidadeAtual.dbId
-      ? dados
-      : dados.filter((sessao) => normalizarTexto(sessao.sala?.unidade?.cidade) === normalizarTexto(unidadeAtual.nome));
+      ? validas
+      : validas.filter((sessao) => normalizarTexto(sessao.sala.unidade?.cidade) === normalizarTexto(unidadeAtual.nome));
   } catch (erro) {
     sessoes = [];
   }
